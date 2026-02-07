@@ -1,0 +1,10 @@
+targets:
+  $default:
+    builders:
+      auto_go_router_generator|auto_go_router_scanner:
+        enabled: true
+        generate_for:
+          include:
+            - lib/**/*.dart
+      auto_go_router_generator|auto_go_router_aggregator:
+        enabled: true

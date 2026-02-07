@@ -1,0 +1,15 @@
+builders:
+  auto_go_router_scanner:
+    import: "package:auto_go_router_generator/builder.dart"
+    builder_factories: ["autoRouteScannerBuilder"]
+    build_extensions: {".dart": [".auto_go_router.json"]}
+    auto_apply: dependents
+    build_to: cache
+    
+  auto_go_router_aggregator:
+    import: "package:auto_go_router_generator/builder.dart"
+    builder_factories: ["autoRouteAggregatorBuilder"]
+    build_extensions: {"lib/$lib$": ["lib/routes.auto_go_router.g.dart"]}
+    auto_apply: root_package
+    build_to: source
+    required_inputs: [".auto_go_router.json"]

@@ -1,0 +1,10 @@
+name: auto_route_monorepo
+description: "Monorepo for auto_route packages"
+version: 0.0.1
+publish_to: none
+
+environment:
+  sdk: ^3.7.0
+
+dev_dependencies:
+  melos: ^6.0.0

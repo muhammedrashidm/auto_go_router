@@ -1,0 +1,28 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Example App (Debug)",
+      "type": "dart",
+      "request": "launch",
+      "program": "example/lib/main.dart",
+      "cwd": "${workspaceFolder}/example"
+    },
+    {
+      "name": "Example App (Profile)",
+      "type": "dart",
+      "request": "launch",
+      "program": "example/lib/main.dart",
+      "cwd": "${workspaceFolder}/example",
+      "flutterMode": "profile"
+    },
+    {
+      "name": "Example App (Release)",
+      "type": "dart",
+      "request": "launch",
+      "program": "example/lib/main.dart",
+      "cwd": "${workspaceFolder}/example",
+      "flutterMode": "release"
+    }
+  ]
+}

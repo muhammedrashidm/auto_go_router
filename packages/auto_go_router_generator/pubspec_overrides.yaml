@@ -1,0 +1,4 @@
+# melos_managed_dependency_overrides: auto_go_router
+dependency_overrides:
+  auto_go_router:
+    path: ../auto_go_router

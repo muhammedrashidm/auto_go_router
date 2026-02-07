@@ -1,0 +1,42 @@
+name: auto_go_router_monorepo
+repository: https://github.com/your-org/auto_go_router
+
+packages:
+  - packages/*
+
+command:
+  version:
+    # Generate commit links in package changelogs
+    linkToCommits: true
+    # Only allow versioning to happen on main branch
+    branch: main
+    # Additionally build a changelog at the root of the workspace
+    workspaceChangelog: true
+
+  bootstrap:
+    # It seems so that running "weights" on CI is not possible
+    # See https://github.com/nicklockwood/SwiftFormat/issues/1354
+    usePubspecOverrides: true
+
+scripts:
+  analyze:
+    run: melos exec -- dart analyze .
+    description: Run `dart analyze` in all packages
+
+  test:
+    run: melos exec -- dart test
+    description: Run `dart test` in all packages
+    packageFilters:
+      dirExists: test
+
+  format:
+    run: melos exec -- dart format .
+    description: Run `dart format` in all packages
+
+  publish:
+    run: melos publish --no-dry-run
+    description: Publish all packages to pub.dev
+
+  publish:dry:
+    run: melos publish
+    description: Dry run publish to check for issues
